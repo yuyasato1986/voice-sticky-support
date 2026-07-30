@@ -10,74 +10,234 @@
   h2 { font-size: 1.15em; margin-top: 2em; }
   hr { margin: 3em 0; border: none; border-top: 1px solid #ddd; }
   .meta { color: #777; font-size: 0.9em; }
-  a { color: #1a6fb0; }
+  a { color: #1a6fb0; word-break: break-all; }
+  ol, ul { padding-left: 1.4em; }
+  .summary { background: #ffedb3; border-radius: 10px; padding: 4px 20px; }
+  table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #e0d6b0; padding: 8px 10px; text-align: left; vertical-align: top; font-size: 0.95em; }
+  th { background: #fff6d9; white-space: nowrap; }
 </style>
 </head>
 <body>
 
 <h1>プライバシーポリシー</h1>
 
-<p>佐藤祐也(以下「当方」)は、iPhoneアプリ「ふとボイス」(以下「本アプリ」)における利用者の情報の取り扱いについて、次のとおり定めます。</p>
+<p class="meta">制定日: 2026年7月5日<br>最終更新日: 2026年7月30日<br>
+運営者: 佐藤祐也<br>
+対象: iPhoneアプリ「ふとボイス」(以下「本アプリ」)<br>
+<a href="#en">English version</a></p>
 
-<h2>1. 取得する情報と利用目的</h2>
+<p>佐藤祐也(以下「当方」)は、本アプリにおける利用者の情報の取り扱いについて、次のとおり定めます。</p>
+
+<h2>1. はじめに(このポリシーの要点)</h2>
+<div class="summary">
+<p>本アプリに当方のサーバーはありません。メモはすべてお使いのiPhoneの中に保存され、当方が受け取ることはありません。当方が利用者の情報を受け取るのは、メールでお問い合わせをいただいたときだけです(下記8)。</p>
+<p>ただし「端末の中だけで処理する」ことと「一切の情報が動かない」ことは別です。音声認識でAppleに音声が送られる場合(下記4)と、App Storeの仕組みでApple自身が情報を取得する場合(下記5)があります。以下で分けて説明します。</p>
+</div>
+
+<h2>2. 本アプリが端末の中で扱う情報</h2>
+<table>
+<tr><th>情報</th><th>取得元</th><th>目的</th><th>保存</th></tr>
+<tr><td>音声</td><td>マイク</td><td>話した言葉を文字に変えるため</td><td><strong>保存しません。</strong>文字に変えたあと破棄します。録音した音声をファイルとして残すことはありません</td></tr>
+<tr><td>メモの文章</td><td>上記の音声認識の結果、および利用者がキーボードで書き直した内容</td><td>ふせんとして画面に表示し、次に開いたときにも読めるようにするため</td><td>端末内(新しいものから最大100件)</td></tr>
+<tr><td>表示言語の設定(日本語/英語)</td><td>アプリ内の言語切り替えボタン</td><td>次に開いたときも同じ言語で表示するため</td><td>端末内</td></tr>
+<tr><td>メモを保存した回数、および評価のお願いを表示したアプリのバージョン</td><td>アプリ内の操作</td><td>iOS標準の「アプリを評価してください」を出しすぎないように制御するため(下記6)</td><td>端末内</td></tr>
+</table>
+<p>これらはすべて、iOSがアプリごとに用意した端末内の保存領域(UserDefaults)に置かれます。当方のサーバーに送信されることはなく、当方はこれらを見ることができません。氏名やメールアドレスなど、利用者を特定する情報と結びつけられることもありません。</p>
+
+<h2>3. 端末の権限</h2>
+<p>本アプリが求める権限は、次の2つだけです。</p>
 <ul>
-  <li><strong>音声</strong>: 声を文字に変換するためだけに使用します。</li>
-  <li><strong>メモの文章</strong>: 変換した文字をふせんとして表示・保存するために使用します。</li>
-  <li><strong>言語設定</strong>: 選んだ表示言語(日本語/英語)を記憶するために使用します。</li>
+  <li><strong>マイク</strong>: 話した言葉を聞き取るために使います。録音した音声をファイルとして保存することはありません。</li>
+  <li><strong>音声認識</strong>: 聞き取った音を文字に変えるために使います。</li>
 </ul>
-<p>これらの情報は、すべてお使いのiPhoneの中にのみ保存されます。当方がこれらの情報を収集したり、当方のサーバーに送信したりすることはありません。</p>
+<p>本アプリは、開いた時点で自動的に録音と聞き取りを始めます。はじめて開いたときは、その前にiOSが上記2つの許可を確認します。許可しなかった場合、本アプリは録音できません(すでに保存したメモの閲覧・編集・削除はできます)。許可はいつでも、iPhoneの「設定」アプリの中の「ふとボイス」から変更できます。</p>
+<p>本アプリは、位置情報、カメラ、写真、連絡先、カレンダー、リマインダー、ヘルスケア、Bluetooth、モーション、Face ID、およびトラッキング許可(ATT)を<strong>一切使いません</strong>。これらを求めることもありません。</p>
 
-<h2>2. Appleの音声認識について</h2>
-<p>本アプリは、Appleが提供するiOSの音声認識機能を使用します。お使いの端末が対応している場合は、音声は端末の中だけで文字に変換され、外部には送信されません。端末内での変換に対応していない場合は、変換のために音声データがAppleのサーバーに送られることがあります。この場合の取り扱いは<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>に従います。</p>
+<h2>4. Appleの音声認識について(外部へ音声が出る唯一の場合)</h2>
+<p>本アプリの文字変換には、Appleが提供するiOSの音声認識機能を使用します。</p>
+<ul>
+  <li>お使いの端末と言語が端末内での音声認識に対応している場合、音声は端末の中だけで文字に変換され、外部には送信されません。</li>
+  <li>対応していない場合は、文字に変換するために音声データがAppleのサーバーに送られることがあります。この場合、その取り扱いは<a href="https://www.apple.com/legal/privacy/">Appleのプライバシーポリシー</a>に従います。当方がその音声を受け取ることはありません。</li>
+</ul>
+<p>当方は、音声やメモを第三者のAIサービス、文字起こしサービス、クラウドサービスへ送信していません。本アプリが利用する外部の仕組みは、Appleが提供するものだけです。</p>
 
-<h2>3. 当方が収集しない情報</h2>
-<p>当方は、氏名・連絡先・位置情報などの個人情報を収集しません。アクセス解析ツールや広告は使用していません。</p>
+<h2>5. Appleが取得する情報について</h2>
+<p>本アプリは端末内で完結しますが、App Storeの仕組みを通じてApple自身が次のような情報を取得します。これはAppleが取得するものであり、当方が集めているものではありません。</p>
+<ul>
+  <li>購入とダウンロードの記録</li>
+  <li>アプリの利用統計(端末の「設定」→「プライバシーとセキュリティ」→「解析と改善」をオンにしている場合)</li>
+  <li>アプリが停止したときのクラッシュ情報(同上)</li>
+  <li>App Storeに投稿された評価とレビュー</li>
+</ul>
+<p>当方はApp Store Connectを通じて、これらのうち<strong>個人を特定できない集計データ</strong>(ダウンロード数、クラッシュの発生状況など)を見ることができます。個々の利用者を識別することはできません。これらの取り扱いはAppleのプライバシーポリシーに従います。端末からの「解析と改善」の共有は、iPhoneの「設定」からいつでもオフにできます。</p>
 
-<h2>4. 第三者への提供</h2>
-<p>当方が利用者の情報を第三者に提供することはありません。</p>
+<h2>6. 評価のお願いと「アプリを評価する」ボタンについて</h2>
+<ul>
+  <li>メモが3件以上たまり、そのバージョンでまだ表示していない場合に、iOS標準の「アプリを評価してください」というポップアップが出ることがあります。これはAppleの仕組み(StoreKit)によって表示されるもので、当方は誰が評価したか、何点を付けたかを知ることはできません。実際に表示するかどうかの最終判断はiOSが行います。</li>
+  <li>ホーム画面の「アプリを評価する」ボタンを押すと、App Storeのレビュー投稿画面が開きます。ここから先はAppleのサービスであり、Appleのプライバシーポリシーが適用されます。</li>
+</ul>
 
-<h2>5. データの削除</h2>
-<p>メモはアプリ内の「消す」ボタンでいつでも削除できます。本アプリを端末から削除すると、保存されていたメモと設定はすべて消去されます。</p>
+<h2>7. 当方が収集しない情報</h2>
+<p>当方は、氏名、住所、電話番号、生年月日、位置情報、写真、動画、連絡先、カレンダー、健康情報、広告ID(IDFA)、デバイスID、IPアドレス、閲覧履歴、検索履歴、操作ログを収集しません。メールアドレスも、下記8のお問い合わせをいただいた場合を除いて取得しません。</p>
+<p>本アプリには、アクセス解析ツール、広告、クラッシュ収集ツール、その他の第三者製ソフトウェア開発キット(SDK)が<strong>一切組み込まれていません</strong>。当方が利用者の行動を追跡(トラッキング)することはなく、他社と広告目的で情報を共有することもありません。</p>
 
-<h2>6. ポリシーの変更</h2>
-<p>本ポリシーは、必要に応じて変更することがあります。変更後の内容は、本アプリ内またはこのページに掲載した時点で効力を生じます。</p>
+<h2>8. お問い合わせでいただく情報</h2>
+<p>メールでお問い合わせをいただいた場合、当方はそのメールアドレスと本文の内容を受け取ります。</p>
+<ul>
+  <li><strong>利用目的</strong>: お問い合わせへの返信、および不具合の調査と修正のためだけに使用します。</li>
+  <li><strong>保存場所と期間</strong>: 当方のメール受信箱に保存し、やり取りが終わって必要がなくなった時点で削除します。</li>
+  <li><strong>第三者への提供</strong>: 行いません。ただし、法令に基づく開示の求めがあった場合はこれに従います。</li>
+  <li><strong>削除のご依頼</strong>: 同じメールアドレスから削除をご依頼いただければ対応します。</li>
+</ul>
+<p>なお、メールの送受信にはGoogle LLCのGmailを使用しています。<a href="https://policies.google.com/privacy">Googleのプライバシーポリシー</a>が適用され、メールが日本国外のサーバーに保管される可能性があります。</p>
 
-<p>お問い合わせ: yuya.sato1986@gmail.com</p>
+<h2>9. 第三者への提供・国外への移転</h2>
+<p>当方が利用者の情報を第三者に提供、販売、または共同利用することはありません。当方は利用者の端末内のデータを保有していないため、それを国外へ移転することもありません。</p>
+<p>上記4および8に書いたAppleおよびGoogleへの情報の流れは、それぞれ「iOSの音声認識機能を利用するため」「お問い合わせメールを受け取るため」という目的の範囲に限られます。これらの事業者のサーバーは日本国外にある場合があります。</p>
 
-<p class="meta">制定日: 2026年7月5日<br>運営者: 佐藤祐也</p>
+<h2>10. データの削除と保存期間</h2>
+<ul>
+  <li><strong>メモ1件ずつ</strong>: アプリ内の「消す」ボタンでいつでも削除できます。</li>
+  <li><strong>古いメモ</strong>: 101件目を保存すると、いちばん古いメモが自動的に削除されます。</li>
+  <li><strong>すべてのメモと設定</strong>: 本アプリを端末から削除すると、端末上のメモと設定はすべて消去されます。ただし、削除より前にiCloudバックアップやパソコンへのバックアップを取っていた場合、そのバックアップの中にはメモが残っています。バックアップからも消すには、iCloudまたはパソコン側でバックアップを削除・更新してください。</li>
+  <li><strong>保存期間</strong>: メモは、利用者が削除するか、100件を超えて押し出されるか、本アプリを削除するまで端末内に残ります。当方が保存期間を管理することはありません。</li>
+  <li>当方は端末内のデータを保有していないため、開示、訂正、利用停止のお申し出をいただいても、当方の側で操作できるデータはありません。端末上での操作方法をご案内します。お問い合わせでいただいたメールについては、上記8のとおり対応します。</li>
+</ul>
+
+<h2>11. お子さまの利用について</h2>
+<p>本アプリの年齢制限指定は4+で、キッズカテゴリのアプリではありません。当方は利用者の年齢を尋ねず、児童を含むいかなる利用者からも個人情報を収集しません。未成年の方がご購入・ご利用になる場合は、保護者の方の同意と管理のもとでご利用ください。</p>
+
+<h2>12. EU・英国にお住まいの方へ</h2>
+<p>当方は本アプリを通じて個人データを取得していないため、EU一般データ保護規則(GDPR)および英国のデータ保護法制の対象となる当方の取扱いは、上記8のお問い合わせメールに限られます。</p>
+<ul>
+  <li><strong>管理者</strong>: 佐藤祐也(日本)</li>
+  <li><strong>取扱いの法的根拠</strong>: 利用者ご自身のお問い合わせに返信するための取扱い(契約の履行または正当な利益)</li>
+  <li><strong>利用者の権利</strong>: 当方が受け取ったメールについて、アクセス、訂正、削除、取扱いの制限、異議申立て、データポータビリティを求めることができます。</li>
+  <li><strong>行使の方法</strong>: 下記のお問い合わせ先までメールでご連絡ください。</li>
+  <li><strong>監督機関</strong>: お住まいの国のデータ保護監督機関に申し立てる権利があります。</li>
+</ul>
+
+<h2>13. 安全管理について</h2>
+<p>当方は端末内のデータを預かっていません。そのデータは、利用者ご自身の端末のパスコードとiOSの保護機能によって守られます。</p>
+<p>お問い合わせでお預かりしたメールは、当方以外がアクセスできないよう管理し、返信に必要な範囲を超えて保存しません。</p>
+<p>なお、いかなる方法も完全な安全性を保証できるものではありません。</p>
+
+<h2>14. ポリシーの変更</h2>
+<p>本ポリシーは、必要に応じて変更することがあります。変更後の内容は、本アプリ内またはこのページに掲載した時点で効力を生じます。取り扱いに重要な変更があった場合は、その内容が分かるように示します。</p>
+
+<p>お問い合わせ: yuya.sato1986@gmail.com<br>
+運営者: 佐藤祐也</p>
 
 <hr>
 
 <h1 id="en">Privacy Policy</h1>
 
-<p>Yuya Sato (the "Developer") handles user information in the iPhone app "FutoVoice" (the "App") as follows.</p>
+<p class="meta">Effective date: July 5, 2026<br>Last updated: July 30, 2026<br>
+Operator: Yuya Sato<br>
+Applies to: the iPhone app "FutoVoice" (the "App")</p>
 
-<h2>1. Information Used and Purposes</h2>
+<p>Yuya Sato (the "Developer") handles user information in the App as set out below.</p>
+
+<h2>1. Summary</h2>
+<div class="summary">
+<p>The App has no server operated by the Developer. Your notes are stored entirely on your iPhone, and the Developer never receives them. The only time the Developer receives information about you is when you send an email inquiry (see section 8).</p>
+<p>However, "processed on your device" and "nothing ever leaves your device" are not the same thing. Audio may be sent to Apple for speech recognition (section 4), and Apple itself collects certain information through the App Store (section 5). Those cases are explained separately below.</p>
+</div>
+
+<h2>2. Information the App Handles on Your Device</h2>
+<table>
+<tr><th>Information</th><th>Source</th><th>Purpose</th><th>Storage</th></tr>
+<tr><td>Audio</td><td>Microphone</td><td>To convert your spoken words into text</td><td><strong>Not stored.</strong> It is discarded after conversion. The App never saves recorded audio as a file</td></tr>
+<tr><td>Note text</td><td>The result of the speech recognition above, and any edits you make with the keyboard</td><td>To display your notes as sticky notes and keep them readable next time you open the App</td><td>On your device (up to your 100 most recent notes)</td></tr>
+<tr><td>Display language setting (Japanese / English)</td><td>The language toggle in the App</td><td>To show the App in the same language next time you open it</td><td>On your device</td></tr>
+<tr><td>The number of notes you have saved, and the app version in which a rating prompt was shown</td><td>Your activity within the App</td><td>To limit how often the standard iOS "Please rate this app" prompt appears (see section 6)</td><td>On your device</td></tr>
+</table>
+<p>All of the above is kept in the per-app storage area that iOS provides on the device (UserDefaults). None of it is sent to a server operated by the Developer, and the Developer cannot see it. It is never linked to information identifying you, such as your name or email address.</p>
+
+<h2>3. Device Permissions</h2>
+<p>The App requests only two permissions:</p>
 <ul>
-  <li><strong>Voice</strong>: used only to convert your speech into text.</li>
-  <li><strong>Note text</strong>: used to display and save the converted text as sticky notes.</li>
-  <li><strong>Language setting</strong>: used to remember your chosen display language (Japanese/English).</li>
+  <li><strong>Microphone</strong>: used to listen to what you say. The App never saves recorded audio as a file.</li>
+  <li><strong>Speech Recognition</strong>: used to convert the sound it hears into text.</li>
 </ul>
-<p>All of this information is stored only on your iPhone. The Developer does not collect it or send it to any server operated by the Developer.</p>
+<p>The App begins recording and listening automatically the moment you open it. The first time you open it, iOS asks for the two permissions above beforehand. If you decline, the App cannot record, although you can still view, edit, and delete notes you have already saved. You can change these permissions at any time in the iPhone Settings app under "FutoVoice".</p>
+<p>The App does <strong>not</strong> use location, camera, photos, contacts, calendars, reminders, health data, Bluetooth, motion data, Face ID, or App Tracking Transparency (ATT) in any way, and never requests them.</p>
 
-<h2>2. Apple Speech Recognition</h2>
-<p>The App uses Apple's speech recognition built into iOS. If your device supports it, speech is converted to text entirely on the device and is not sent anywhere. If on-device recognition is not available, audio data may be sent to Apple's servers for processing. In that case, <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> applies.</p>
+<h2>4. Apple Speech Recognition (the Only Case in Which Audio Leaves Your Device)</h2>
+<p>The App uses Apple's speech recognition built into iOS to convert speech into text.</p>
+<ul>
+  <li>If your device and language support on-device speech recognition, your speech is converted to text entirely on the device and is not sent anywhere.</li>
+  <li>If on-device recognition is not supported, audio data may be sent to Apple's servers to be converted into text. In that case, <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> governs how the audio is handled. The Developer never receives that audio.</li>
+</ul>
+<p>The Developer does not send your audio or your notes to any third-party AI service, transcription service, or cloud service. The only external systems the App relies on are those provided by Apple.</p>
 
-<h2>3. Information the Developer Does Not Collect</h2>
-<p>The Developer does not collect personal information such as your name, contact details, or location. The App contains no analytics tools and no advertising.</p>
+<h2>5. Information Apple Collects</h2>
+<p>The App works entirely on your device, but Apple itself collects the following through the App Store. This is collected by Apple, not by the Developer.</p>
+<ul>
+  <li>Records of purchases and downloads</li>
+  <li>App usage statistics (if you have turned on Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements on your device)</li>
+  <li>Crash information when the App stops unexpectedly (same setting as above)</li>
+  <li>Ratings and reviews posted on the App Store</li>
+</ul>
+<p>Through App Store Connect, the Developer can see <strong>aggregate, non-identifying data</strong> drawn from the above, such as download counts and crash rates. The Developer cannot identify individual users. Apple's Privacy Policy governs how Apple handles this information. You can turn off sharing under "Analytics &amp; Improvements" at any time in the iPhone Settings app.</p>
 
-<h2>4. Sharing with Third Parties</h2>
-<p>The Developer does not share user information with any third party.</p>
+<h2>6. Rating Prompts and the "Rate this app" Button</h2>
+<ul>
+  <li>Once you have saved three or more notes, and if no prompt has yet been shown for the installed version, the standard iOS "Please rate this app" popup may appear. It is displayed by Apple's StoreKit framework. The Developer cannot learn who rated the App or what rating was given. iOS makes the final decision on whether the prompt actually appears.</li>
+  <li>Tapping the "Rate this app" button on the home screen opens the App Store review page. From that point on you are using an Apple service, and Apple's Privacy Policy applies.</li>
+</ul>
 
-<h2>5. Deleting Your Data</h2>
-<p>You can delete any note at any time with the Delete button in the App. Deleting the App from your device erases all saved notes and settings.</p>
+<h2>7. Information the Developer Does Not Collect</h2>
+<p>The Developer does not collect your name, address, phone number, date of birth, location, photos, video, contacts, calendars, health information, advertising identifier (IDFA), device identifiers, IP address, browsing history, search history, or usage logs. The Developer does not collect your email address either, except where you send an inquiry as described in section 8.</p>
+<p>The App contains <strong>no analytics tools, no advertising, no crash-reporting tools, and no third-party software development kits (SDKs) of any kind</strong>. The Developer does not track you and does not share information with other companies for advertising purposes.</p>
 
-<h2>6. Changes to This Policy</h2>
-<p>This policy may be updated when necessary. Updated versions take effect when posted in the App or on this page.</p>
+<h2>8. Information You Send by Email</h2>
+<p>If you contact the Developer by email, the Developer receives your email address and the content of your message.</p>
+<ul>
+  <li><strong>Purpose</strong>: used only to reply to your inquiry and to investigate and fix problems.</li>
+  <li><strong>Where and how long it is kept</strong>: stored in the Developer's email inbox and deleted once the exchange has ended and it is no longer needed.</li>
+  <li><strong>Disclosure to third parties</strong>: none, except where disclosure is required by law.</li>
+  <li><strong>Deletion requests</strong>: the Developer will comply with a deletion request sent from the same email address.</li>
+</ul>
+<p>Email is sent and received using Gmail, operated by Google LLC. <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> applies, and messages may be stored on servers outside Japan.</p>
 
-<p>Contact: yuya.sato1986@gmail.com</p>
+<h2>9. Third-Party Disclosure and International Transfers</h2>
+<p>The Developer does not provide, sell, or jointly use your information with any third party. Because the Developer holds none of the data on your device, none of it is transferred outside Japan.</p>
+<p>The flows of information to Apple and Google described in sections 4 and 8 are limited to their stated purposes, namely using the iOS speech recognition feature and receiving your email inquiries. Those companies' servers may be located outside Japan.</p>
 
-<p class="meta">Effective date: July 5, 2026<br>Operator: Yuya Sato</p>
+<h2>10. Deletion and Retention</h2>
+<ul>
+  <li><strong>Individual notes</strong>: you can delete any note at any time with the Delete button in the App.</li>
+  <li><strong>Older notes</strong>: when you save a 101st note, the oldest note is deleted automatically.</li>
+  <li><strong>All notes and settings</strong>: deleting the App from your device erases all notes and settings on that device. However, if you made an iCloud or computer backup before deleting the App, your notes remain inside that backup. To remove them from the backup as well, delete or refresh the backup in iCloud or on your computer.</li>
+  <li><strong>Retention</strong>: notes remain on your device until you delete them, until they are pushed out beyond the 100-note limit, or until you delete the App. The Developer does not control any retention period.</li>
+  <li>Because the Developer holds none of the data on your device, there is nothing on the Developer's side to act on if you request access, correction, or suspension of use. The Developer can explain how to do this on your device. For email inquiries, the Developer responds as described in section 8.</li>
+</ul>
+
+<h2>11. Children</h2>
+<p>The App has an age rating of 4+ and is not a Kids Category app. The Developer does not ask users their age and collects no personal information from any user, including children. Minors should purchase and use the App with the consent and supervision of a parent or guardian.</p>
+
+<h2>12. For Users in the EU and the UK</h2>
+<p>Because the Developer obtains no personal data through the App, the only processing by the Developer that falls under the EU General Data Protection Regulation (GDPR) and UK data protection law is the handling of email inquiries described in section 8.</p>
+<ul>
+  <li><strong>Controller</strong>: Yuya Sato (Japan)</li>
+  <li><strong>Legal basis</strong>: processing necessary to respond to an inquiry you initiated (performance of a contract or legitimate interests)</li>
+  <li><strong>Your rights</strong>: with respect to email the Developer has received, you may request access, rectification, erasure, restriction of processing, objection, and data portability.</li>
+  <li><strong>How to exercise them</strong>: email the contact address below.</li>
+  <li><strong>Supervisory authority</strong>: you have the right to lodge a complaint with the data protection authority in your country.</li>
+</ul>
+
+<h2>13. Security</h2>
+<p>The Developer holds none of the data stored on your device. That data is protected by your own device passcode and the protections built into iOS.</p>
+<p>Email received through inquiries is kept in an account that no one other than the Developer can access, and is not retained beyond what is needed to reply.</p>
+<p>No method is completely secure, and the Developer cannot guarantee absolute security.</p>
+
+<h2>14. Changes to This Policy</h2>
+<p>This policy may be updated when necessary. An updated version takes effect when posted in the App or on this page. Where a change to how information is handled is significant, the Developer will make its substance clear.</p>
+
+<p>Contact: yuya.sato1986@gmail.com<br>
+Operator: Yuya Sato</p>
 
 </body>
 </html>
